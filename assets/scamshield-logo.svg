@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="ScamShield Chick Logo">
+  <!-- Outer Shield -->
+  <path d="M60 8L104 24V58C104 85.5 85.2 104.6 60 113C34.8 104.6 16 85.5 16 58V24L60 8Z" fill="#115E59"/>
+  <!-- Inner Warm Cream Shield -->
+  <path d="M60 15L97 28.5V57.5C97 80.5 81.2 96.8 60 104.5C38.8 96.8 23 80.5 23 57.5V28.5L60 15Z" fill="#FAF3E6"/>
+  <!-- Little Crest Feather -->
+  <path d="M58 29C56 23 62 21 63 26C66 23 70 26 66 31" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chick Body / Head -->
+  <circle cx="60" cy="61" r="24" fill="#F59E0B"/>
+  <!-- Warm Belly Highlight -->
+  <ellipse cx="60" cy="69" rx="15" ry="12" fill="#FCD34D"/>
+  <!-- Protective Wings -->
+  <path d="M36 60C33 67 36 74 42 74C41 68 41 62 36 60Z" fill="#D97706"/>
+  <path d="M84 60C87 67 84 74 78 74C79 68 79 62 84 60Z" fill="#D97706"/>
+  <!-- Friendly Eyes -->
+  <circle cx="51" cy="54" r="3.4" fill="#1F1A17"/>
+  <circle cx="69" cy="54" r="3.4" fill="#1F1A17"/>
+  <circle cx="52.1" cy="52.8" r="1.1" fill="#FFFDF9"/>
+  <circle cx="70.1" cy="52.8" r="1.1" fill="#FFFDF9"/>
+  <!-- Rosy Cheeks -->
+  <circle cx="44.5" cy="59.5" r="3" fill="#FB923C" opacity="0.55"/>
+  <circle cx="75.5" cy="59.5" r="3" fill="#FB923C" opacity="0.55"/>
+  <!-- Cute Beak -->
+  <path d="M55.5 58.5L60 64.5L64.5 58.5C62.5 56.8 57.5 56.8 55.5 58.5Z" fill="#EA580C"/>
+</svg>

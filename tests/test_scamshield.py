@@ -195,9 +195,11 @@ def test_home_and_multipage_routes() -> None:
     assert 'href="screenshot"' in home_html
     assert 'href="live-call"' in home_html
     assert 'href="examples"' in home_html
+    assert "ScamShield Chick Logo" in home_html
 
     header_html = render_page_header("Check Message", "Simple subtitle")
     assert 'href="."' in header_html
+    assert "ScamShield Chick Logo" in header_html
 
     demo = scam_app.build_app()
     page_paths = {page[0] for page in demo.pages}

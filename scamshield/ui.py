@@ -12,14 +12,12 @@ CUSTOM_CSS = """
     navigation: auto;
 }
 
-@keyframes ssFadeSlideIn {
+@keyframes ssFadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -35,28 +33,16 @@ CUSTOM_CSS = """
 }
 
 .gradio-container {
+    --body-background-fill: #FAF6F0;
     background-color: #FAF6F0 !important;
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
     max-width: 100% !important;
-    width: 100% !important;
-    min-height: 100vh !important;
-    margin: 0 !important;
-    padding: 14px 36px 44px 36px !important;
-    color: #1F1A17 !important;
-    animation: ssFadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    box-sizing: border-box !important;
+    color: #1F1A17;
 }
 
-.gradio-container button,
-.gradio-container a {
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.18s ease,
-                border-color 0.18s ease,
-                box-shadow 0.18s ease,
-                color 0.18s ease !important;
-}
-
-.gradio-container textarea,
-.gradio-container input {
+/* Scope input styling strictly to ScamShield textboxes, never Gradio Settings controls */
+.ss-input-box textarea {
     background-color: #FFFDF9 !important;
     border-color: #DFD5C7 !important;
     color: #1F1A17 !important;
@@ -68,7 +54,31 @@ CUSTOM_CSS = """
 .tw-home-wrap {
     width: 100%;
     padding: 6px 0 24px 0;
-    animation: ssFadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ssFadeIn 0.24s ease-out;
+}
+
+.tw-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tw-brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #1F1A17;
+}
+
+.tw-brand-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+    padding: 4px 10px;
+    border-radius: 999px;
 }
 
 .tw-hero {
@@ -79,7 +89,7 @@ CUSTOM_CSS = """
     background: linear-gradient(135deg, #F6EFE4 0%, #EFE4D4 100%);
     border: 1px solid #DFD2BF;
     border-radius: 24px;
-    padding: 46px 50px;
+    padding: 40px 46px;
     margin-bottom: 30px;
     box-shadow: 0 8px 28px rgba(45, 34, 24, 0.05);
 }
@@ -93,9 +103,9 @@ CUSTOM_CSS = """
 
 .tw-eyebrow {
     display: inline-block;
-    background: #FEF3C7;
-    color: #92400E;
-    border: 1px solid #FDE68A;
+    background: #FFFDF9;
+    color: #115E59;
+    border: 1px solid #C8DDD9;
     font-size: 14px;
     font-weight: 700;
     padding: 6px 14px;
@@ -143,6 +153,7 @@ CUSTOM_CSS = """
     padding: 15px 26px;
     border-radius: 12px;
     box-shadow: 0 4px 14px rgba(17, 94, 89, 0.22);
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .tw-btn-primary:hover {
@@ -160,6 +171,7 @@ CUSTOM_CSS = """
     font-weight: 700;
     padding: 13px 24px;
     border-radius: 12px;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .tw-btn-urgent:hover {
@@ -246,6 +258,9 @@ CUSTOM_CSS = """
     padding: 24px;
     text-decoration: none !important;
     color: #1F1A17 !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .tw-feature-card:hover {
@@ -305,26 +320,32 @@ CUSTOM_CSS = """
     background: linear-gradient(135deg, #F6EFE4 0%, #EFE4D4 100%);
     border: 1px solid #DFD2BF;
     border-radius: 18px;
-    padding: 20px 26px;
+    padding: 18px 24px;
     margin-bottom: 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    animation: ssFadeSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ssFadeIn 0.22s ease-out;
+}
+
+.ss-page-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
 .ss-page-header h1 {
     margin: 0 0 4px 0;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
     color: #1F1A17;
 }
 
 .ss-page-header p {
     margin: 0;
-    font-size: 17px;
+    font-size: 16px;
     color: #574F49;
 }
 
@@ -338,6 +359,7 @@ CUSTOM_CSS = """
     font-weight: 700;
     padding: 9px 16px;
     border-radius: 10px;
+    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .ss-back-link:hover {
@@ -375,7 +397,7 @@ CUSTOM_CSS = """
     margin-bottom: 14px;
     box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
     color: #1F1A17;
-    animation: ssResultGlide 0.26s ease both;
+    animation: ssResultGlide 0.24s ease-out;
 }
 
 .ss-card h3 {
@@ -397,7 +419,7 @@ CUSTOM_CSS = """
     margin-bottom: 14px;
     border-width: 2.5px;
     border-style: solid;
-    animation: ssResultGlide 0.24s ease both;
+    animation: ssResultGlide 0.22s ease-out;
 }
 
 .ss-risk-top {
@@ -448,7 +470,7 @@ CUSTOM_CSS = """
     border-radius: 14px;
     padding: 18px 22px;
     margin-bottom: 14px;
-    animation: ssResultGlide 0.28s ease both;
+    animation: ssResultGlide 0.26s ease-out;
 }
 
 .ss-avoid-card h3 {
@@ -472,7 +494,7 @@ CUSTOM_CSS = """
     border-radius: 14px;
     padding: 18px 22px;
     margin-bottom: 14px;
-    animation: ssResultGlide 0.30s ease both;
+    animation: ssResultGlide 0.28s ease-out;
 }
 
 .ss-steps-card h3 {
@@ -497,7 +519,7 @@ CUSTOM_CSS = """
     font-size: 16px;
     line-height: 1.6;
     color: #3D332B;
-    animation: ssResultGlide 0.32s ease both;
+    animation: ssResultGlide 0.30s ease-out;
 }
 
 .ss-extracted-box {
@@ -528,6 +550,7 @@ CUSTOM_CSS = """
     font-weight: 700 !important;
     min-height: 52px !important;
     border-radius: 12px !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
 }
 
 .ss-example-btn button {
@@ -538,6 +561,7 @@ CUSTOM_CSS = """
     background: #FFFDF9 !important;
     border: 1.5px solid #E2D7C7 !important;
     color: #1F1A17 !important;
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease !important;
 }
 
 .ss-example-btn button:hover {
@@ -545,6 +569,28 @@ CUSTOM_CSS = """
     background: #F4EFE6 !important;
 }
 """
+
+
+def _chick_logo_svg(size: int = 44) -> str:
+    """Inline vector ScamShield Chick + Shield logo."""
+    return f"""
+    <svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 120 120" fill="none" role="img" aria-label="ScamShield Chick Logo" style="flex-shrink:0;">
+      <path d="M60 8L104 24V58C104 85.5 85.2 104.6 60 113C34.8 104.6 16 85.5 16 58V24L60 8Z" fill="#115E59"/>
+      <path d="M60 15L97 28.5V57.5C97 80.5 81.2 96.8 60 104.5C38.8 96.8 23 80.5 23 57.5V28.5L60 15Z" fill="#FAF3E6"/>
+      <path d="M58 29C56 23 62 21 63 26C66 23 70 26 66 31" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="61" r="24" fill="#F59E0B"/>
+      <ellipse cx="60" cy="69" rx="15" ry="12" fill="#FCD34D"/>
+      <path d="M36 60C33 67 36 74 42 74C41 68 41 62 36 60Z" fill="#D97706"/>
+      <path d="M84 60C87 67 84 74 78 74C79 68 79 62 84 60Z" fill="#D97706"/>
+      <circle cx="51" cy="54" r="3.4" fill="#1F1A17"/>
+      <circle cx="69" cy="54" r="3.4" fill="#1F1A17"/>
+      <circle cx="52.1" cy="52.8" r="1.1" fill="#FFFDF9"/>
+      <circle cx="70.1" cy="52.8" r="1.1" fill="#FFFDF9"/>
+      <circle cx="44.5" cy="59.5" r="3" fill="#FB923C" opacity="0.55"/>
+      <circle cx="75.5" cy="59.5" r="3" fill="#FB923C" opacity="0.55"/>
+      <path d="M55.5 58.5L60 64.5L64.5 58.5C62.5 56.8 57.5 56.8 55.5 58.5Z" fill="#EA580C"/>
+    </svg>
+    """
 
 
 _RISK_STYLES: dict[RiskLevel, dict[str, str]] = {
@@ -591,11 +637,17 @@ def _confidence_label(confidence: str, lang: str) -> str:
 
 def render_home_page_html() -> str:
     """Render a warm, full-screen Twilio-inspired Home page linking to each feature page."""
-    return """
+    logo = _chick_logo_svg(50)
+    return f"""
     <div class="tw-home-wrap">
         <div class="tw-hero">
             <div>
-                <div class="tw-eyebrow">Fraud Shield India • Simple English &amp; हिंदी</div>
+                <div class="tw-brand-row">
+                    {logo}
+                    <span class="tw-brand-name">ScamShield</span>
+                    <span class="tw-brand-tag">Fraud Shield India</span>
+                </div>
+                <div class="tw-eyebrow">Simple English &amp; हिंदी • Built for Calm Decisions</div>
                 <h1 class="tw-hero-title">Stop Scammers Before You Lose Money.</h1>
                 <p class="tw-hero-sub">
                     Take a deep breath. Check any suspicious WhatsApp message, bank KYC link,
@@ -676,12 +728,16 @@ def render_home_page_html() -> str:
 
 
 def render_page_header(title: str, subtitle: str) -> str:
-    """Render a clean, warm full-width header with a Home back button for subpages."""
+    """Render a clean, warm full-width header with the Chick logo and Home back button."""
+    logo = _chick_logo_svg(40)
     return f"""
     <div class="ss-page-header">
-        <div>
-            <h1>{_esc(title)}</h1>
-            <p>{_esc(subtitle)}</p>
+        <div class="ss-page-brand">
+            {logo}
+            <div>
+                <h1>{_esc(title)}</h1>
+                <p>{_esc(subtitle)}</p>
+            </div>
         </div>
         <a class="ss-back-link" href=".">← Back to Home</a>
     </div>
@@ -690,10 +746,14 @@ def render_page_header(title: str, subtitle: str) -> str:
 
 def render_hero_html() -> str:
     """Render the calm, reassuring ScamShield header."""
-    return """
+    logo = _chick_logo_svg(44)
+    return f"""
     <div class="ss-hero">
-        <h1>🛡️ ScamShield</h1>
-        <p>Take a deep breath. Paste any suspicious WhatsApp/SMS message, call script, link, or screenshot below.</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+            {logo}
+            <h1 style="margin:0;">ScamShield</h1>
+        </div>
+        <p style="margin-top:8px;">Take a deep breath. Paste any suspicious WhatsApp/SMS message, call script, link, or screenshot below.</p>
     </div>
     """
 

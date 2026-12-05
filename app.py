@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import os
 
 import gradio as gr
@@ -168,6 +169,7 @@ def build_app() -> gr.Blocks:
                         "'You are under Digital Arrest, do not tell your family...'"
                     ),
                     lines=10,
+                    elem_classes=["ss-input-box"],
                 )
                 with gr.Row():
                     msg_check_btn = gr.Button(
@@ -259,6 +261,7 @@ def build_app() -> gr.Blocks:
                         "hang up or tell my family...'"
                     ),
                     lines=4,
+                    elem_classes=["ss-input-box"],
                 )
                 with gr.Row():
                     live_btn = gr.Button(
@@ -324,6 +327,7 @@ def build_app() -> gr.Blocks:
                     label="Selected Example Text (you can also edit it)",
                     value=SCAM_EXAMPLES[0].text,
                     lines=10,
+                    elem_classes=["ss-input-box"],
                 )
                 with gr.Row():
                     ex_check_btn = gr.Button(
@@ -367,9 +371,11 @@ def main() -> None:
         "GRADIO_SERVER_NAME",
         "0.0.0.0" if os.getenv("PORT") else "127.0.0.1",
     )
+    logo_path = Path(__file__).resolve().parent / "assets" / "scamshield-logo.svg"
     demo.launch(
         server_name=server_name,
         server_port=port,
+        favicon_path=str(logo_path) if logo_path.exists() else None,
         css=CUSTOM_CSS,
         theme=gr.themes.Soft(primary_hue="teal", secondary_hue="stone"),
     )
