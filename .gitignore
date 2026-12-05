@@ -1,0 +1,22 @@
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Gradio / OS / IDE
+.gradio/
+flagged/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
